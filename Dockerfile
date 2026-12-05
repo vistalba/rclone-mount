@@ -1,4 +1,4 @@
-FROM alpine:latest AS builder
+FROM alpine:3.25.0 AS builder
 
 ENV GOPATH="/go" \
     AccessFolder="/mnt" \
@@ -13,7 +13,7 @@ ENV GOPATH="/go" \
 RUN apk add --no-cache --update alpine-sdk ca-certificates go git fuse fuse-dev tree
 RUN go install github.com/rclone/rclone@latest
 
-FROM alpine:latest
+FROM alpine:3.25.0
 
 ENV GOPATH="/go" \
     AccessFolder="/mnt" \
@@ -25,7 +25,7 @@ ENV GOPATH="/go" \
     UnmountCommands="-u -z"
 
 COPY --from=builder /go/bin/rclone  /usr/sbin/rclone
-RUN apk add --no-cache --update ca-certificates fuse fuse-dev tree
+RUN apk add --no-cache --update ca-certificates fuse3 tree
 
 ADD start.sh /start.sh
 RUN chmod +x /start.sh 
