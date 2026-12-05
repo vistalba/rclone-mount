@@ -25,8 +25,8 @@ function cache_handler {
 }
 
 function fuse_unmount {
-  echo "Unmounting: fusermount $UnmountCommands $MountPoint at: $(date +%Y.%m.%d-%T)"
-  fusermount $UnmountCommands $MountPoint
+  echo "Unmounting: fusermount3 $UnmountCommands $MountPoint at: $(date +%Y.%m.%d-%T)"
+  fusermount3 $UnmountCommands $MountPoint
 }
 
 #traps, SIGHUP is for cache clearing

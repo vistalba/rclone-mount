@@ -25,7 +25,7 @@ ENV GOPATH="/go" \
     UnmountCommands="-u -z"
 
 COPY --from=builder /go/bin/rclone  /usr/sbin/rclone
-RUN apk add --no-cache --update ca-certificates fuse fuse-dev tree
+RUN apk add --no-cache --update ca-certificates fuse3 tree
 
 ADD start.sh /start.sh
 RUN chmod +x /start.sh 
